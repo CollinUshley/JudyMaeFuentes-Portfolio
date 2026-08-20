@@ -1461,16 +1461,16 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .hamburger { display: flex; }
   .hero-container {
     grid-template-columns: 1fr;
-    gap: 60px;
+    gap: 48px;
     text-align: center;
   }
   .hero-content { align-items: center; }
   .hero-intro { max-width: 100%; }
-  .hero-visual { order: -1; }
-  .hero-photo-frame { width: 300px; }
-  .hero-portrait { height: 380px; }
-  .card-top { right: -35px; }
-  .card-bottom { left: -10px; }
+  .hero-visual { order: 0; margin-top: 12px; }
+  .hero-photo-frame { width: 320px; margin: 0 auto; }
+  .hero-portrait { height: 400px; object-position: top center; }
+  .card-top { top: -20px; right: -15px; min-width: 170px; }
+  .card-bottom { bottom: -20px; left: -15px; min-width: 180px; }
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .about-left { text-align: center; }
   .about-accent-line { margin: 0 auto; }
@@ -1483,15 +1483,16 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 @media (max-width: 640px) {
   :root { --container-px: 20px; --section-py: 64px; }
-  .hero { padding: 120px 0 64px; }
-  .hero-headline { font-size: 2.2rem; }
-  .hero-photo-frame { width: 270px; }
-  .hero-portrait { height: 330px; }
-  .hero-float-card { padding: 10px 12px; }
-  .float-card-title { font-size: 0.7rem; }
+  .hero { padding: 110px 0 54px; }
+  .hero-headline { font-size: 2.1rem; }
+  .hero-photo-frame { width: 280px; }
+  .hero-portrait { height: 350px; }
+  .hero-float-card { padding: 8px 12px; }
+  .float-card-icon { width: 30px; height: 30px; font-size: 0.85rem; }
+  .float-card-title { font-size: 0.72rem; }
   .float-card-sub { font-size: 0.62rem; }
-  .card-top { min-width: 150px; right: -20px; }
-  .card-bottom { min-width: 170px; left: -8px; }
+  .card-top { min-width: 155px; top: -22px; right: -12px; }
+  .card-bottom { min-width: 170px; bottom: -22px; left: -12px; }
   .strengths-grid { grid-template-columns: 1fr; }
   .portfolio-grid { grid-template-columns: 1fr; }
   .skills-grid { grid-template-columns: 1fr; }
