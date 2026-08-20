@@ -1460,14 +1460,17 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .nav-cta { display: none; }
   .hamburger { display: flex; }
 
-  .hero { padding: 110px 0 50px; }
+  .hero { padding: 100px 0 40px; }
   .hero-container {
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 32px;
     text-align: center;
   }
-  .hero-content { align-items: center; }
+  .hero-content {
+    align-items: center;
+    order: 1;
+  }
   .hero-headline { font-size: clamp(2.1rem, 6vw, 2.8rem); }
   .hero-intro { max-width: 100%; margin: 0 auto; }
   .hero-actions { justify-content: center; width: 100%; }
@@ -1477,7 +1480,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     display: flex;
     flex-direction: column;
     align-items: center;
-    order: 0;
+    order: -1;
+    margin-bottom: 8px;
   }
   .hero-photo-frame {
     width: 100%;
