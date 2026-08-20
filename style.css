@@ -1459,18 +1459,62 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .nav-links { display: none; }
   .nav-cta { display: none; }
   .hamburger { display: flex; }
+
+  .hero { padding: 110px 0 50px; }
   .hero-container {
-    grid-template-columns: 1fr;
-    gap: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
     text-align: center;
   }
   .hero-content { align-items: center; }
-  .hero-intro { max-width: 100%; }
-  .hero-visual { order: 0; margin-top: 12px; }
-  .hero-photo-frame { width: 320px; margin: 0 auto; }
-  .hero-portrait { height: 400px; object-position: top center; }
-  .card-top { top: -20px; right: -15px; min-width: 170px; }
-  .card-bottom { bottom: -20px; left: -15px; min-width: 180px; }
+  .hero-headline { font-size: clamp(2.1rem, 6vw, 2.8rem); }
+  .hero-intro { max-width: 100%; margin: 0 auto; }
+  .hero-actions { justify-content: center; width: 100%; }
+
+  .hero-visual {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    order: 0;
+  }
+  .hero-photo-frame {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .hero-img-wrapper {
+    border-radius: var(--radius-lg);
+  }
+  .hero-portrait {
+    height: 380px;
+    width: 100%;
+    object-fit: cover;
+    object-position: center 10%;
+  }
+
+  /* Transform floating cards into sleek inline badges below photo on mobile */
+  .hero-float-card {
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    max-width: 300px !important;
+    margin: 12px auto 0 !important;
+    animation: none !important;
+    transform: none !important;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--olive-light);
+    background: var(--white);
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .geo-1, .geo-2, .geo-3 { opacity: 0.1; }
+
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .about-left { text-align: center; }
   .about-accent-line { margin: 0 auto; }
@@ -1482,36 +1526,38 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 
 @media (max-width: 640px) {
-  :root { --container-px: 20px; --section-py: 64px; }
-  .hero { padding: 110px 0 54px; }
-  .hero-headline { font-size: 2.1rem; }
-  .hero-photo-frame { width: 280px; }
+  :root { --container-px: 20px; --section-py: 56px; }
+  .hero { padding: 100px 0 40px; }
+  .hero-headline { font-size: 2.1rem; line-height: 1.2; }
+  .hero-actions { flex-direction: column; width: 100%; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+
+  .hero-photo-frame { max-width: 280px; }
   .hero-portrait { height: 350px; }
-  .hero-float-card { padding: 8px 12px; }
-  .float-card-icon { width: 30px; height: 30px; font-size: 0.85rem; }
-  .float-card-title { font-size: 0.72rem; }
-  .float-card-sub { font-size: 0.62rem; }
-  .card-top { min-width: 155px; top: -22px; right: -12px; }
-  .card-bottom { min-width: 170px; bottom: -22px; left: -12px; }
+  .hero-float-card { max-width: 280px !important; padding: 10px 14px; }
+  .float-card-icon { width: 32px; height: 32px; font-size: 0.9rem; }
+  .float-card-title { font-size: 0.76rem; }
+  .float-card-sub { font-size: 0.65rem; }
+
   .strengths-grid { grid-template-columns: 1fr; }
   .portfolio-grid { grid-template-columns: 1fr; }
   .skills-grid { grid-template-columns: 1fr; }
-  .timeline-item { grid-template-columns: 60px 1fr; gap: 16px; }
-  .edu-item { grid-template-columns: 60px 1fr; gap: 16px; }
+  .timeline-item { grid-template-columns: 50px 1fr; gap: 14px; }
+  .edu-item { grid-template-columns: 50px 1fr; gap: 14px; }
   .research-card-inner { grid-template-columns: 1fr; }
-  .research-meta-col { padding: 28px 24px; flex-direction: row; flex-wrap: wrap; align-items: center; }
-  .research-num { font-size: 2.5rem; }
-  .research-content-col { padding: 28px 24px; }
+  .research-meta-col { padding: 24px 20px; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .research-num { font-size: 2.2rem; }
+  .research-content-col { padding: 24px 20px; }
   .research-details { grid-template-columns: 1fr; }
-  .contact-form-wrap { padding: 28px 24px; }
-  .brand-statement { padding: 80px 24px; }
+  .contact-form-wrap { padding: 24px 20px; }
+  .brand-statement { padding: 70px 20px; }
   .brand-opening-mark { left: 0; }
   .brand-closing-mark { right: 0; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
 
 @media (max-width: 400px) {
-  .hero-photo-frame { width: 220px; }
-  .hero-portrait { height: 260px; }
-  .hero-float-card { display: none; }
+  .hero-photo-frame { max-width: 240px; }
+  .hero-portrait { height: 300px; }
+  .hero-float-card { max-width: 240px !important; }
 }
